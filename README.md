@@ -1,4 +1,6 @@
-# nerpa
+# dock-of-the-baikal
+
+*Sittin' on the dock of the Baïkal, watchin' the calendars sync.*
 
 Docker image for [Baïkal](https://github.com/sabre-io/Baikal), the CalDAV/CardDAV server, on `php:8.4-apache`. It is built from the upstream release zip.
 
