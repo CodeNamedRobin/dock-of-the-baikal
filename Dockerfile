@@ -1,4 +1,4 @@
-FROM php:8.4-apache
+FROM php:8.5-apache
 
 ARG BAIKAL_VERSION=0.13.1
 
@@ -13,8 +13,11 @@ RUN apt-get update \
 # Optional local patches: drop *.patch files in patches/ (paths relative to the baikal/ folder)
 COPY patches/ /tmp/patches/
 RUN cd /var/www/baikal \
- && for p in /tmp/patches/*.patch; do [ -e "$p" ] && patch -p1 < "$p"; done; \
-    rm -rf /tmp/patches
+ && for p in /tmp/patches/*.patch; do \
+      [ -e "$p" ] || continue; \
+      patch -p1 < "$p" || exit 1; \
+    done \
+ && rm -rf /tmp/patches
 
 COPY baikal.conf /etc/apache2/sites-available/000-default.conf
 RUN a2enmod rewrite
